@@ -1,0 +1,122 @@
+## Tableau de bord - app/views/pages/dashboard.html.erb
+<div class="container mx-auto px-4 py-8">
+  <h1 class="text-3xl font-bold mb-8">Tableau de bord</h1>
+  
+  <div class="grid md:grid-cols-2 gap-8 mb-8">
+    <div class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-semibold mb-4">Mes tontines</h2>
+      <% if @my_tontines.any? %>
+        <div class="space-y-4">
+          <% @my_tontines.each do |tontine| %>
+            <div class="border-b pb-4 last:border-b-0 last:pb-0">
+              <div class="flex justify-between items-center">
+                <h3 class="font-medium"><%= link_to tontine.name, tontine_path(tontine), class: "text-blue-600 hover:underline" %></h3>
+                <span class="text-sm px-2 py-1 rounded-full <%= tontine_status_color(tontine.status) %>">
+                  <%= tontine.status.humanize %>
+                </span>
+              </div>
+              <div class="text-sm text-gray-500 mt-1">
+                <%= tontine.members.count %> membres • <%= number_to_currency(tontine.contribution_amount) %> / <%= tontine.frequency.humanize %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+        <div class="mt-4">
+          <%= link_to "Voir toutes mes tontines", tontines_path, class: "text-blue-600 hover:underline text-sm font-medium" %>
+        </div>
+      <% else %>
+        <div class="text-center py-8">
+          <p class="text-gray-500 mb-4">Vous n'avez pas encore créé de tontine</p>
+          <%= link_to "Créer une tontine", new_tontine_path, class: "bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition" %>
+        </div>
+      <% end %>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-semibold mb-4">Tontines auxquelles je participe</h2>
+      <% if @joined_tontines.any? %>
+        <div class="space-y-4">
+          <% @joined_tontines.each do |tontine| %>
+            <% unless current_user.owns?(tontine) %>
+              <div class="border-b pb-4 last:border-b-0 last:pb-0">
+                <div class="flex justify-between items-center">
+                  <h3 class="font-medium"><%= link_to tontine.name, tontine_path(tontine), class: "text-blue-600 hover:underline" %></h3>
+                  <span class="text-sm px-2 py-1 rounded-full <%= tontine_status_color(tontine.status) %>">
+                    <%= tontine.status.humanize %>
+                  </span>
+                </div>
+                <div class="text-sm text-gray-500 mt-1">
+                  Créée par <%= tontine.owner.full_name %> • <%= number_to_currency(tontine.contribution_amount) %> / <%= tontine.frequency.humanize %>
+                </div>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="text-center py-8">
+          <p class="text-gray-500">Vous ne participez à aucune tontine pour le moment</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  
+  <div class="grid md:grid-cols-2 gap-8">
+    <div class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-semibold mb-4">Contributions en attente</h2>
+      <% if @pending_contributions.any? %>
+        <div class="space-y-4">
+          <% @pending_contributions.each do |contribution| %>
+            <div class="border-b pb-4 last:border-b-0 last:pb-0">
+              <div class="flex justify-between items-center">
+                <h3 class="font-medium"><%= link_to contribution.tontine.name, tontine_path(contribution.tontine), class: "text-blue-600 hover:underline" %></h3>
+                <span class="text-sm text-amber-600 bg-amber-100 px-2 py-1 rounded-full">En attente</span>
+              </div>
+              <div class="flex justify-between items-center mt-2">
+                <div class="text-sm text-gray-500">
+                  Cycle #<%= contribution.cycle_number %> • <%= number_to_currency(contribution.amount) %>
+                </div>
+                <%= link_to "Payer", new_tontine_contribution_path(contribution.tontine), class: "bg-green-600 text-white text-sm px-3 py-1 rounded hover:bg-green-700 transition" %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="text-center py-8">
+          <p class="text-gray-500">Pas de contributions en attente</p>
+        </div>
+      <% end %>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-semibold mb-4">Distributions à venir</h2>
+      <% if @upcoming_distributions.any? %>
+        <div class="space-y-4">
+          <% @upcoming_distributions.each do |distribution| %>
+            <div class="border-b pb-4 last:border-b-0 last:pb-0">
+              <div class="flex justify-between items-center">
+                <h3 class="font-medium"><%= link_to distribution.tontine.name, tontine_path(distribution.tontine), class: "text-blue-600 hover:underline" %></h3>
+                <div class="text-sm text-gray-500">
+                  <%= l distribution.scheduled_date, format: :long %>
+                </div>
+              </div>
+              <div class="flex justify-between items-center mt-2">
+                <div class="text-sm">
+                  <span class="text-gray-500">Bénéficiaire :</span> 
+                  <span class="font-medium"><%= distribution.beneficiary.full_name %></span>
+                </div>
+                <div class="text-sm font-semibold">
+                  <%= number_to_currency(distribution.amount) %>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="text-center py-8">
+          <p class="text-gray-500">Aucune distribution programmée</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+

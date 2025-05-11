@@ -1,0 +1,73 @@
+<div class="hero bg-gradient-to-r from-blue-600 to-indigo-800 py-16">
+  <div class="container mx-auto px-4">
+    <div class="text-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Gérez vos tontines en toute simplicité</h1>
+      <p class="text-xl text-white opacity-90 mb-8">Une plateforme moderne pour automatiser et sécuriser vos tontines traditionnelles</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <%# Use Devise helper for sign up %>
+        <%= link_to "Créer un compte", new_user_registration_path, class: "bg-white text-indigo-800 font-semibold px-6 py-3 rounded-lg shadow-lg hover:bg-opacity-90 transition" %>
+        <%# Use Devise helper for log in %>
+        <%= link_to "Se connecter", new_user_session_path, class: "bg-transparent border-2 border-white text-white font-semibold px-6 py-3 rounded-lg hover:bg-white hover:text-indigo-800 transition" %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container mx-auto px-4 py-16">
+  <h2 class="text-3xl font-bold text-center mb-12">Comment ça fonctionne</h2>
+  <div class="grid md:grid-cols-3 gap-8">
+    <div class="text-center p-6 border rounded-lg shadow-sm">
+      <div class="bg-indigo-100 text-indigo-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+        </svg>
+      </div>
+      <h3 class="text-xl font-semibold mb-2">1. Créez votre tontine</h3>
+      <p class="text-gray-600">Définissez les paramètres : montant des contributions, fréquence et invitez les membres.</p>
+    </div>
+    
+    <div class="text-center p-6 border rounded-lg shadow-sm">
+      <div class="bg-indigo-100 text-indigo-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2z" />
+        </svg>
+      </div>
+      <h3 class="text-xl font-semibold mb-2">2. Gérez les contributions</h3>
+      <p class="text-gray-600">Paiements sécurisés et suivi des contributions en temps réel pour tous les membres.</p>
+    </div>
+    
+    <div class="text-center p-6 border rounded-lg shadow-sm">
+      <div class="bg-indigo-100 text-indigo-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+      </div>
+      <h3 class="text-xl font-semibold mb-2">3. Planifiez les distributions</h3>
+      <p class="text-gray-600">Organisez le calendrier des distributions et assurez la transparence pour tous.</p>
+    </div>
+  </div>
+</div>
+
+<div class="bg-gray-100 py-16">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-12">Pourquoi choisir notre plateforme ?</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="bg-white p-6 rounded-lg shadow-sm">
+        <h3 class="text-xl font-semibold mb-3">Automatisation</h3>
+        <p class="text-gray-600">Calculs automatiques des contributions et des distributions sans erreur.</p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow-sm">
+        <h3 class="text-xl font-semibold mb-3">Sécurité</h3>
+        <p class="text-gray-600">Transactions sécurisées et traçabilité complète des opérations.</p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow-sm">
+        <h3 class="text-xl font-semibold mb-3">Transparence</h3>
+        <p class="text-gray-600">Accès en temps réel à toutes les informations pour tous les membres.</p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow-sm">
+        <h3 class="text-xl font-semibold mb-3">Communication</h3>
+        <p class="text-gray-600">Notifications automatiques pour les échéances et les événements importants.</p>
+      </div>
+    </div>
+  </div>
+</div>
