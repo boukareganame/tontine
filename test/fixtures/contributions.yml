@@ -1,11 +1,48 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# Cycle 1 : tout le monde a payé
+awa_c1:
+  user: awa
+  tontine: epargne
+  amount: 5000
+  cycle_number: 1
+  status: confirmed
+  confirmed_at: 2025-01-05 09:00:00
 
-# This model initially had no columns defined. If you add columns to the
-# model remove the "{}" from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
-one: {}
-# column: value
-#
-two: {}
-# column: value
+issa_c1:
+  user: issa
+  tontine: epargne
+  amount: 5000
+  cycle_number: 1
+  status: confirmed
+  confirmed_at: 2025-01-06 09:00:00
+
+fatou_c1:
+  user: fatou
+  tontine: epargne
+  amount: 5000
+  cycle_number: 1
+  status: confirmed
+  confirmed_at: 2025-01-07 09:00:00
+
+# Cycle 2 : Awa et Fatou ont payé, Issa a un virement en attente
+awa_c2:
+  user: awa
+  tontine: epargne
+  amount: 5000
+  cycle_number: 2
+  status: confirmed
+  confirmed_at: 2025-02-05 09:00:00
+
+fatou_c2:
+  user: fatou
+  tontine: epargne
+  amount: 5000
+  cycle_number: 2
+  status: confirmed
+  confirmed_at: 2025-02-06 09:00:00
+
+issa_c2:
+  user: issa
+  tontine: epargne
+  amount: 5000
+  cycle_number: 2
+  status: pending

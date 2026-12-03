@@ -1,0 +1,48 @@
+<% page_title "Contribution · #{@tontine.name}" %>
+<div class="mx-auto max-w-xl">
+  <nav class="mb-4 text-sm text-gray-500">
+    <%= link_to @tontine.name, @tontine, class: "hover:underline" %>
+    <span class="mx-1">/</span>
+    <span class="text-gray-900">Payer ma contribution</span>
+  </nav>
+
+  <h1 class="text-2xl font-bold">Payer ma contribution</h1>
+  <p class="text-sm text-gray-500">Tontine « <%= @tontine.name %> » · cycle <%= @contribution.cycle_number %> sur <%= @tontine.total_cycles %></p>
+
+  <div class="card mt-6"><div class="card-body">
+    <%= form_with(url: tontine_contributions_path(@tontine), method: :post, class: "space-y-5") do |form| %>
+      <div class="rounded-md bg-gray-50 p-4 text-center">
+        <div class="stat-label">Montant à payer</div>
+        <div class="text-3xl font-bold text-gray-900"><%= money(@contribution.amount) %></div>
+      </div>
+
+      <fieldset>
+        <legend class="label">Moyen de paiement</legend>
+        <div class="space-y-2">
+          <% Payment.payment_methods.each_key do |method| %>
+            <label class="flex cursor-pointer items-start gap-3 rounded-md border border-gray-200 p-3 hover:bg-gray-50">
+              <%= radio_button_tag "payment[payment_method]", method, @payment.payment_method == method, class: "mt-1" %>
+              <span>
+                <span class="block font-medium"><%= payment_method_label(method) %></span>
+                <span class="block text-xs text-gray-500">
+                  <% if Payment::INSTANT_METHODS.include?(method) %>
+                    Paiement immédiat (simulé) : la contribution est confirmée aussitôt.
+                  <% else %>
+                    La contribution reste en attente jusqu'à confirmation du gestionnaire.
+                  <% end %>
+                </span>
+              </span>
+            </label>
+          <% end %>
+        </div>
+      </fieldset>
+
+      <p class="rounded-md border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">Mode démonstration : aucun paiement réel n'est effectué.</p>
+
+      <div class="flex justify-end gap-3">
+        <%= link_to "Annuler", @tontine, class: "btn btn-secondary" %>
+        <%= form.submit "Payer #{money(@contribution.amount)}", class: "btn btn-success" %>
+      </div>
+    <% end %>
+  </div></div>
+</div>

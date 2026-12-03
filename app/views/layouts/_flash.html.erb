@@ -1,0 +1,6 @@
+<% flash.each do |type, message| %>
+  <% next if message.blank? %>
+  <div class="mb-6 rounded-md border px-4 py-3 text-sm <%= flash_classes(type) %>" role="status">
+    <%= message %>
+  </div>
+<% end %>

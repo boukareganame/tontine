@@ -1,0 +1,50 @@
+<% page_title "Ordre des tours · #{@tontine.name}" %>
+<nav class="mb-4 text-sm text-gray-500">
+  <%= link_to "Mes tontines", tontines_path, class: "hover:underline" %>
+  <span class="mx-1">/</span>
+  <%= link_to @tontine.name, @tontine, class: "hover:underline" %>
+  <span class="mx-1">/</span>
+  <span class="text-gray-900">Ordre des tours</span>
+</nav>
+
+<div class="mb-6">
+  <h1 class="text-2xl font-bold">Ordre des tours</h1>
+  <p class="text-sm text-gray-500">Choisissez qui reçoit la cagnotte (<%= money(@tontine.total_expected_per_cycle) %>) à chaque cycle. L'ordre est figé à l'activation ; s'il n'est pas défini, il sera tiré au sort.</p>
+</div>
+
+<% dates = (1..@ordered_members.size).map { |cycle| l(@tontine.cycle_date(cycle), format: :long) } %>
+<div class="card"><div class="card-body">
+  <%= form_with(url: save_schedule_tontine_path(@tontine), method: :post, data: { controller: "order", order_dates_value: dates.to_json }) do |form| %>
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <h2 class="card-title">Bénéficiaires par cycle</h2>
+      <button type="button" class="btn btn-secondary btn-sm" data-action="order#shuffle">Tirer au sort</button>
+    </div>
+
+    <ol class="divide-y divide-gray-100" data-order-target="list">
+      <% @ordered_members.each_with_index do |member, index| %>
+        <li class="flex items-center justify-between gap-4 py-3" data-order-target="item">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-sm font-semibold text-white" data-order-target="position"><%= index + 1 %></span>
+            <div>
+              <div class="font-medium">
+                <%= member.full_name %>
+                <% if member == @tontine.owner %><span class="badge bg-indigo-100 text-indigo-700">Gestionnaire</span><% end %>
+              </div>
+              <div class="text-xs text-gray-500" data-order-target="date"><%= dates[index] %></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1">
+            <button type="button" class="btn btn-secondary btn-sm" data-action="order#up">Monter</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="order#down">Descendre</button>
+          </div>
+          <%= hidden_field_tag "order[]", member.id, id: nil %>
+        </li>
+      <% end %>
+    </ol>
+
+    <div class="mt-6 flex justify-end gap-3 border-t border-gray-100 pt-5">
+      <%= link_to "Annuler", @tontine, class: "btn btn-secondary" %>
+      <%= form.submit "Enregistrer l'ordre", class: "btn btn-primary" %>
+    </div>
+  <% end %>
+</div></div>

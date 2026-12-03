@@ -1,1 +1,65 @@
 @import "tailwindcss";
+
+/* Composants réutilisés dans les vues (boutons, cartes, formulaires, tableaux) */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-transparent px-4 py-2 text-sm font-medium shadow-sm transition focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-indigo-600 text-white hover:bg-indigo-700 focus:ring-indigo-500;
+  }
+  .btn-secondary {
+    @apply border-gray-300 bg-white text-gray-700 hover:bg-gray-50 focus:ring-indigo-500;
+  }
+  .btn-success {
+    @apply bg-green-600 text-white hover:bg-green-700 focus:ring-green-500;
+  }
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .btn-link {
+    @apply text-sm font-medium text-indigo-600 hover:text-indigo-800 hover:underline;
+  }
+  .card {
+    @apply rounded-lg border border-gray-200 bg-white shadow-sm;
+  }
+  .card-body {
+    @apply p-6;
+  }
+  .card-title {
+    @apply text-lg font-semibold text-gray-900;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-gray-700;
+  }
+  .input {
+    @apply block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm placeholder:text-gray-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200;
+  }
+  .hint {
+    @apply mt-1 text-xs text-gray-500;
+  }
+  .table {
+    @apply min-w-full divide-y divide-gray-200 text-sm;
+  }
+  .table thead th {
+    @apply bg-gray-50 px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500;
+  }
+  .table tbody td {
+    @apply px-4 py-3 align-middle;
+  }
+  .table tbody tr {
+    @apply border-b border-gray-100 last:border-0;
+  }
+  .stat-label {
+    @apply text-xs font-medium uppercase tracking-wide text-gray-500;
+  }
+  .stat-value {
+    @apply mt-1 text-xl font-semibold text-gray-900;
+  }
+}

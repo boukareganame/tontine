@@ -1,53 +1,44 @@
-<div class="container mx-auto px-4 py-8">
-  <div class="max-w-md mx-auto bg-white rounded-lg shadow p-6">
-    <h1 class="text-2xl font-bold mb-6 text-center">Créer un compte</h1>
-    
-    <%# Use form_for with resource (provided by Devise) and the Devise route %>
-    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), class: "space-y-4") do |f| %>
-      <% if resource.errors.any? %>
-        <div class="bg-red-50 text-red-600 p-4 rounded mb-4">
-          <h3 class="font-semibold">Des erreurs ont empêché l'inscription :</h3>
-          <ul class="list-disc list-inside text-sm">
-            <% resource.errors.full_messages.each do |message| %>
-              <li><%= message %></li>
-            <% end %>
-          </ul>
-        </div>
-      <% end %>
-      
+<% page_title "Créer un compte" %>
+<div class="mx-auto max-w-md">
+  <div class="card"><div class="card-body">
+    <h1 class="mb-6 text-center text-2xl font-bold">Créer un compte</h1>
+
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "space-y-4" }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+
       <div>
-        <%= f.label :full_name, "Nom complet", class: "block mb-1 font-medium text-gray-700" %>
-        <%= f.text_field :full_name, class: "w-full rounded border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200" %>
+        <%= f.label :full_name, "Nom complet", class: "label" %>
+        <%= f.text_field :full_name, autofocus: true, autocomplete: "name", class: "input" %>
       </div>
-      
+
       <div>
-        <%= f.label :email, "Adresse e-mail", class: "block mb-1 font-medium text-gray-700" %>
-        <%= f.email_field :email, class: "w-full rounded border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200" %>
+        <%= f.label :email, "Adresse e-mail", class: "label" %>
+        <%= f.email_field :email, autocomplete: "email", class: "input" %>
       </div>
-      
+
       <div>
-        <%= f.label :phone_number, "Numéro de téléphone", class: "block mb-1 font-medium text-gray-700" %>
-        <%= f.telephone_field :phone_number, class: "w-full rounded border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200" %>
+        <%= f.label :phone_number, "Numéro de téléphone", class: "label" %>
+        <%= f.telephone_field :phone_number, autocomplete: "tel", placeholder: "+226 70 00 00 00", class: "input" %>
       </div>
-      
+
       <div>
-        <%= f.label :password, "Mot de passe", class: "block mb-1 font-medium text-gray-700" %>
-        <%= f.password_field :password, autocomplete: "new-password", class: "w-full rounded border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200" %>
+        <%= f.label :password, "Mot de passe", class: "label" %>
+        <%= f.password_field :password, autocomplete: "new-password", class: "input" %>
+        <% if @minimum_password_length %>
+          <p class="hint"><%= @minimum_password_length %> caractères minimum</p>
+        <% end %>
       </div>
-      
+
       <div>
-        <%= f.label :password_confirmation, "Confirmation du mot de passe", class: "block mb-1 font-medium text-gray-700" %>
-        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "w-full rounded border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200" %>
+        <%= f.label :password_confirmation, "Confirmation du mot de passe", class: "label" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "input" %>
       </div>
-      
-      <div class="pt-2">
-        <%= f.submit "Créer mon compte", class: "w-full bg-blue-600 text-white py-2 rounded font-medium hover:bg-blue-700 transition" %>
-      </div>
+
+      <%= f.submit "Créer mon compte", class: "btn btn-primary w-full" %>
     <% end %>
-    
-    <div class="mt-6 text-center text-sm">
-      <%# Use the Devise helper for the login path %>
-      <p>Vous avez déjà un compte ? <%= link_to "Se connecter", new_user_session_path, class: "text-blue-600 hover:underline" %></p>
+
+    <div class="mt-6">
+      <%= render "devise/shared/links" %>
     </div>
-  </div>
+  </div></div>
 </div>

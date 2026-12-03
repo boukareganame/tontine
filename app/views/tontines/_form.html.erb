@@ -1,0 +1,40 @@
+<%= form_with(model: tontine, class: "space-y-5") do |form| %>
+  <%= form_errors(tontine) %>
+
+  <div>
+    <%= form.label :name, "Nom de la tontine", class: "label" %>
+    <%= form.text_field :name, class: "input", placeholder: "Ex. : Épargne du quartier", required: true %>
+  </div>
+
+  <div>
+    <%= form.label :description, "Description (facultatif)", class: "label" %>
+    <%= form.text_area :description, rows: 3, class: "input", placeholder: "Objectif de la tontine, règles particulières…" %>
+  </div>
+
+  <% if tontine.new_record? || tontine.pending? %>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <%= form.label :contribution_amount, "Contribution par membre et par cycle (FCFA)", class: "label" %>
+        <%= form.number_field :contribution_amount, class: "input", min: 1, step: 1, required: true %>
+      </div>
+      <div>
+        <%= form.label :frequency, "Fréquence des cycles", class: "label" %>
+        <%= form.select :frequency, Tontine::FREQUENCIES.map { |frequency| [ frequency_label(frequency), frequency ] }, {}, class: "input" %>
+      </div>
+      <div class="sm:col-span-2">
+        <%= form.label :start_date, "Date du premier cycle", class: "label" %>
+        <%= form.date_field :start_date, class: "input sm:max-w-xs", required: true %>
+        <p class="hint">Il y a autant de cycles que de membres : la date de fin est calculée à l'activation.</p>
+      </div>
+    </div>
+  <% else %>
+    <p class="rounded-md bg-gray-50 p-3 text-sm text-gray-600">La tontine a démarré : le montant, la fréquence et la date de début ne sont plus modifiables.</p>
+  <% end %>
+
+  <% submit_label = tontine.new_record? ? "Créer la tontine" : "Enregistrer" %>
+  <% cancel_path = tontine.persisted? ? tontine_path(tontine) : tontines_path %>
+  <div class="flex items-center justify-end gap-3 border-t border-gray-100 pt-5">
+    <%= link_to "Annuler", cancel_path, class: "btn btn-secondary" %>
+    <%= form.submit submit_label, class: "btn btn-primary" %>
+  </div>
+<% end %>

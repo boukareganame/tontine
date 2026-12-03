@@ -1,0 +1,39 @@
+<% page_title "Contributions · #{@tontine.name}" %>
+<nav class="mb-4 text-sm text-gray-500">
+  <%= link_to "Mes tontines", tontines_path, class: "hover:underline" %>
+  <span class="mx-1">/</span>
+  <%= link_to @tontine.name, @tontine, class: "hover:underline" %>
+  <span class="mx-1">/</span>
+  <span class="text-gray-900">Contributions</span>
+</nav>
+
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+  <h1 class="text-2xl font-bold">Historique des contributions</h1>
+  <% if @tontine.active? && @tontine.contribution_due_for?(current_user) %>
+    <%= link_to "Payer ma contribution", new_tontine_contribution_path(@tontine), class: "btn btn-success" %>
+  <% end %>
+</div>
+
+<div class="card overflow-hidden">
+  <% if @contributions.any? %>
+    <table class="table">
+      <thead>
+        <tr><th>Cycle</th><th>Membre</th><th>Montant</th><th>Moyen</th><th>Date</th><th>Statut</th></tr>
+      </thead>
+      <tbody>
+        <% @contributions.each do |contribution| %>
+          <tr class="<%= 'bg-indigo-50/60' if contribution.user_id == current_user.id %>">
+            <td class="font-medium"><%= contribution.cycle_number %></td>
+            <td><%= contribution.user.full_name %><%= " (vous)" if contribution.user_id == current_user.id %></td>
+            <td><%= money(contribution.amount) %></td>
+            <td class="text-gray-600"><%= contribution.payment ? payment_method_label(contribution.payment.payment_method) : "—" %></td>
+            <td class="text-gray-600"><%= l contribution.created_at.to_date, format: :short %></td>
+            <td><%= link_to tontine_contribution_path(@tontine, contribution) do %><%= status_badge(contribution) %><% end %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="p-6 text-sm text-gray-500">Aucune contribution enregistrée pour le moment.</p>
+  <% end %>
+</div>

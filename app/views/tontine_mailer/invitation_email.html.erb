@@ -1,0 +1,9 @@
+<p>Bonjour,</p>
+<p><strong><%= @sender.full_name %></strong> vous invite à rejoindre la tontine <strong>« <%= @tontine.name %> »</strong> sur Tontine Faso.</p>
+<ul>
+  <li>Contribution : <%= number_to_currency(@tontine.contribution_amount, unit: "FCFA", format: "%n %u", precision: 0, delimiter: " ") %> par cycle</li>
+  <li>Fréquence : <%= t("enums.tontine.frequency.#{@tontine.frequency}") %></li>
+  <li>Premier cycle : <%= l @tontine.start_date, format: :long %></li>
+</ul>
+<p><a href="<%= @url %>"><%= @url %></a></p>
+<p>Cette invitation expire le <%= l @invitation.expires_at.to_date, format: :long %>.</p>

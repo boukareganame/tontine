@@ -1,11 +1,20 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# Tontine active, mensuelle, 3 membres (Awa, Issa, Fatou) : cycle 1 le 10/01/2025, cycle 2 le 10/02, cycle 3 le 10/03
+epargne:
+  name: Épargne du quartier
+  description: Tontine mensuelle entre voisins
+  contribution_amount: 5000
+  frequency: monthly
+  start_date: 2025-01-10
+  end_date: 2025-03-10
+  status: active
+  owner: awa
 
-# This model initially had no columns defined. If you add columns to the
-# model remove the "{}" from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
-one: {}
-# column: value
-#
-two: {}
-# column: value
+# Tontine en préparation, hebdomadaire, 2 membres (Awa, Issa)
+projet:
+  name: Projet moto
+  description: Tontine hebdomadaire pour l'achat de motos
+  contribution_amount: 10000
+  frequency: weekly
+  start_date: 2025-06-01
+  status: pending
+  owner: awa

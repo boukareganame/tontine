@@ -1,211 +1,219 @@
-<div class="container mx-auto px-4 py-8">
-  <nav class="flex mb-6" aria-label="Breadcrumb">
-    <ol class="inline-flex items-center space-x-1 md:space-x-3">
-      <li class="inline-flex items-center">
-        <%= link_to "Tontines", tontines_path, class: "text-gray-600 hover:text-gray-900" %>
-      </li>
-      <li>
-        <div class="flex items-center">
-          <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg>
-          <span class="ml-1 text-gray-500 md:ml-2 font-medium"><%= @tontine.name %></span>
-        </div>
-      </li>
-    </ol>
-  </nav>
+<% page_title @tontine.name %>
+<% is_owner = current_user.owns?(@tontine) %>
+<nav class="mb-4 text-sm text-gray-500">
+  <%= link_to "Mes tontines", tontines_path, class: "hover:underline" %>
+  <span class="mx-1">/</span>
+  <span class="text-gray-900"><%= @tontine.name %></span>
+</nav>
 
-  <div class="flex flex-col lg:flex-row gap-8">
-    <!-- Sidebar with tontine info -->
-    <div class="lg:w-1/3">
-      <div class="bg-white rounded-lg shadow p-6">
-        <div class="flex justify-between items-start">
-          <h1 class="text-2xl font-bold"><%= @tontine.name %></h1>
-          <span class="px-3 py-1 text-xs rounded-full <%= tontine_status_color(@tontine.status) %>">
-            <%= @tontine.status.humanize %>
-          </span>
-        </div>
-        
-        <% if @tontine.description.present? %>
-          <p class="text-gray-600 mt-2"><%= @tontine.description %></p>
-        <% end %>
-
-        <div class="mt-6 border-t border-gray-200 pt-4">
-          <dl class="divide-y divide-gray-200">
-            <div class="py-3 flex justify-between">
-              <dt class="text-sm font-medium text-gray-500">Créée par</dt>
-              <dd class="text-sm text-gray-900"><%= @tontine.owner.full_name %></dd>
-            </div>
-            <div class="py-3 flex justify-between">
-              <dt class="text-sm font-medium text-gray-500">Montant de la contribution</dt>
-              <dd class="text-sm text-gray-900"><%= number_to_currency(@tontine.contribution_amount) %></dd>
-            </div>
-            <div class="py-3 flex justify-between">
-              <dt class="text-sm font-medium text-gray-500">Fréquence</dt>
-              <dd class="text-sm text-gray-900"><%= @tontine.frequency.humanize %></dd>
-            </div>
-            <div class="py-3 flex justify-between">
-              <dt class="text-sm font-medium text-gray-500">Montant total collecté</dt>
-              <dd class="text-sm text-gray-900"><%= number_to_currency(@tontine.contribution_amount * @tontine.members.count) %></dd>
-            </div>
-            <div class="py-3 flex justify-between">
-              <dt class="text-sm font-medium text-gray-500">Nombre de membres</dt>
-              <dd class="text-sm text-gray-900"><%= @tontine.members.count %></dd>
-            </div>
-            <% if @tontine.active? %>
-              <div class="py-3 flex justify-between">
-                <dt class="text-sm font-medium text-gray-500">Cycle actuel</dt>
-                <dd class="text-sm text-gray-900"><%= @tontine.current_cycle %> / <%= @tontine.members.count %></dd>
-              </div>
-            <% end %>
-          </dl>
-        </div>
-
-        <% if current_user == @tontine.owner %>
-          <div class="mt-6 border-t border-gray-200 pt-4">
-            <h3 class="text-lg font-medium text-gray-900 mb-3">Actions</h3>
-            <div class="flex flex-col space-y-2">
-              <%= link_to "Gérer les membres", manage_members_tontine_path(@tontine), class: "inline-flex items-center px-4 py-2 border border-gray-300 bg-white rounded-md font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
-              
-              <% if @tontine.pending? %>
-                <%= link_to "Activer la tontine", activate_tontine_path(@tontine), method: :patch, class: "inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500" %>
-              <% elsif @tontine.active? %>
-                <%= link_to "Nouvelle collecte", new_tontine_collection_path(@tontine), class: "inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
-              <% end %>
-              
-              <% if @tontine.completed? %>
-                <%= link_to "Clôturer la tontine", close_tontine_path(@tontine), method: :patch, data: { confirm: "Êtes-vous sûr de vouloir clôturer cette tontine ?" }, class: "inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500" %>
-              <% end %>
-            </div>
-          </div>
-        <% end %>
-      </div>
+<div class="mb-6 flex flex-wrap items-start justify-between gap-4">
+  <div>
+    <div class="flex flex-wrap items-center gap-3">
+      <h1 class="text-2xl font-bold"><%= @tontine.name %></h1>
+      <%= status_badge(@tontine) %>
     </div>
+    <% if @tontine.description.present? %>
+      <p class="mt-1 max-w-2xl text-gray-600"><%= @tontine.description %></p>
+    <% end %>
+    <p class="mt-1 text-sm text-gray-500">Gérée par <%= @tontine.owner.full_name %><%= " (vous)" if is_owner %></p>
+  </div>
 
-    <!-- Main content -->
-    <div class="lg:w-2/3">
-      <% if @tontine.active? %>
-        <!-- Current cycle status -->
-        <div class="bg-white rounded-lg shadow p-6 mb-6">
-          <h2 class="text-xl font-semibold mb-4">Cycle actuel</h2>
-          
-          <% current_distribution = @tontine.distribution_schedules.find_by(cycle: @tontine.current_cycle) %>
-          <% if current_distribution %>
-            <div class="flex flex-col md:flex-row md:items-center justify-between bg-blue-50 p-4 rounded-lg mb-4">
-              <div>
-                <p class="text-blue-800 font-medium">Bénéficiaire actuel</p>
-                <p class="text-gray-900 font-semibold"><%= current_distribution.beneficiary.full_name %></p>
-                <p class="text-sm text-gray-600">Prévu pour le <%= l current_distribution.scheduled_date, format: :long %></p>
-              </div>
-              <div class="mt-4 md:mt-0">
-                <span class="px-3 py-1 text-xs rounded-full <%= distribution_status_color(current_distribution.status) %>">
-                  <%= current_distribution.status.humanize %>
-                </span>
-              </div>
+  <div class="flex flex-wrap gap-2">
+    <% if @tontine.active? && @tontine.contribution_due_for?(current_user) %>
+      <%= link_to "Payer ma contribution", new_tontine_contribution_path(@tontine), class: "btn btn-success" %>
+    <% end %>
+    <% if is_owner %>
+      <%= link_to "Membres", members_tontine_path(@tontine), class: "btn btn-secondary" %>
+      <% if @tontine.pending? %>
+        <%= link_to "Ordre des tours", schedule_tontine_path(@tontine), class: "btn btn-secondary" %>
+        <%= link_to "Modifier", edit_tontine_path(@tontine), class: "btn btn-secondary" %>
+        <%= button_to "Activer la tontine", activate_tontine_path(@tontine), method: :patch, class: "btn btn-primary", form_class: "inline",
+              data: { turbo_confirm: "Activer la tontine ? Les membres et l'ordre des tours ne pourront plus être modifiés." } %>
+      <% elsif @tontine.active? %>
+        <%= link_to "Modifier", edit_tontine_path(@tontine), class: "btn btn-secondary" %>
+        <%= button_to "Clôturer", close_tontine_path(@tontine), method: :patch, class: "btn btn-danger", form_class: "inline",
+              data: { turbo_confirm: "Clôturer définitivement cette tontine ?" } %>
+      <% end %>
+    <% end %>
+  </div>
+</div>
+
+<div class="grid gap-6 lg:grid-cols-3">
+  <div class="space-y-6">
+    <div class="card"><div class="card-body">
+      <h2 class="card-title">Informations</h2>
+      <dl class="mt-4 divide-y divide-gray-100 text-sm">
+        <div class="flex justify-between gap-4 py-2"><dt class="text-gray-500">Contribution</dt><dd class="font-medium"><%= money(@tontine.contribution_amount) %></dd></div>
+        <div class="flex justify-between gap-4 py-2"><dt class="text-gray-500">Fréquence</dt><dd class="font-medium"><%= frequency_label(@tontine.frequency) %></dd></div>
+        <div class="flex justify-between gap-4 py-2"><dt class="text-gray-500">Membres</dt><dd class="font-medium"><%= @memberships.size %></dd></div>
+        <div class="flex justify-between gap-4 py-2"><dt class="text-gray-500">Cagnotte par cycle</dt><dd class="font-medium"><%= money(@tontine.total_expected_per_cycle) %></dd></div>
+        <div class="flex justify-between gap-4 py-2"><dt class="text-gray-500">Premier cycle</dt><dd class="font-medium"><%= l @tontine.start_date, format: :long %></dd></div>
+        <div class="flex justify-between gap-4 py-2">
+          <dt class="text-gray-500">Dernier cycle</dt>
+          <dd class="font-medium"><%= @tontine.end_date ? l(@tontine.end_date, format: :long) : "Calculé à l'activation" %></dd>
+        </div>
+        <% if @tontine.active? %>
+          <div class="flex justify-between gap-4 py-2"><dt class="text-gray-500">Cycle en cours</dt><dd class="font-medium"><%= @current_cycle %> / <%= @tontine.total_cycles %></dd></div>
+        <% end %>
+      </dl>
+    </div></div>
+
+    <% if @membership %>
+      <% my_distribution = @distributions.find { |distribution| distribution.beneficiary_id == current_user.id } %>
+      <div class="card"><div class="card-body">
+        <h2 class="card-title">Ma situation</h2>
+        <dl class="mt-4 space-y-4 text-sm">
+          <div>
+            <dt class="text-gray-500">Mon tour</dt>
+            <dd class="mt-1 font-medium">
+              <% if my_distribution %>
+                Tour <%= my_distribution.cycle_number %> · <%= l my_distribution.scheduled_date, format: :long %>
+                <span class="ml-1"><%= status_badge(my_distribution) %></span>
+              <% else %>
+                À définir
+              <% end %>
+            </dd>
+          </div>
+          <% if @tontine.active? && @current_cycle.positive? %>
+            <div>
+              <dt class="text-gray-500">Ma contribution du cycle <%= @current_cycle %></dt>
+              <dd class="mt-1 flex flex-wrap items-center gap-2">
+                <% if @my_contribution %>
+                  <%= status_badge(@my_contribution) %>
+                  <%= link_to "Voir le reçu", tontine_contribution_path(@tontine, @my_contribution), class: "btn-link" %>
+                <% else %>
+                  <span class="badge bg-amber-100 text-amber-800">À payer</span>
+                  <%= link_to "Payer #{money(@tontine.contribution_amount)}", new_tontine_contribution_path(@tontine), class: "btn btn-success btn-sm" %>
+                <% end %>
+              </dd>
+            </div>
+            <div>
+              <dt class="text-gray-500">Situation</dt>
+              <dd class="mt-1 font-medium <%= @membership.in_good_standing? ? 'text-green-700' : 'text-red-700' %>">
+                <%= @membership.in_good_standing? ? "À jour" : "En retard de contribution" %>
+              </dd>
             </div>
           <% end %>
-          
-          <div class="border rounded-lg overflow-hidden">
-            <div class="overflow-x-auto">
-              <table class="min-w-full divide-y divide-gray-200">
-                <thead class="bg-gray-50">
-                  <tr>
-                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">État</th>
-                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Membre</th>
-                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Contribution</th>
-                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-                  </tr>
-                </thead>
-                <tbody class="bg-white divide-y divide-gray-200">
-                  <% @tontine.members.each do |member| %>
-                    <% contribution = member.tontine_memberships.find_by(tontine: @tontine).contributions.find_by(cycle: @tontine.current_cycle) %>
-                    <tr>
-                      <td class="px-6 py-4 whitespace-nowrap">
-                        <% if contribution&.paid? %>
-                          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                            <svg class="mr-1.5 h-2 w-2 text-green-400" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
-                            Payé
-                          </span>
-                        <% else %>
-                          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                            <svg class="mr-1.5 h-2 w-2 text-red-400" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
-                            En attente
-                          </span>
-                        <% end %>
-                      </td>
-                      <td class="px-6 py-4 whitespace-nowrap">
-                        <%= member.full_name %>
-                        <% if member == current_distribution&.beneficiary %>
-                          <span class="ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                            Bénéficiaire
-                          </span>
-                        <% end %>
-                      </td>
-                      <td class="px-6 py-4 whitespace-nowrap">
-                        <%= number_to_currency(@tontine.contribution_amount) %>
-                      </td>
-                      <td class="px-6 py-4 whitespace-nowrap">
-                        <% if contribution&.paid? %>
-                          <%= l contribution.created_at, format: :short %>
-                        <% else %>
-                          <span class="text-gray-500">-</span>
-                        <% end %>
-                      </td>
-                    </tr>
-                  <% end %>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      <% end %>
+        </dl>
+      </div></div>
+    <% end %>
+  </div>
 
-      <!-- Distribution schedule -->
-      <div class="bg-white rounded-lg shadow p-6">
-        <h2 class="text-xl font-semibold mb-4">Calendrier de distribution</h2>
-        
-        <div class="border rounded-lg overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-gray-200">
-              <thead class="bg-gray-50">
-                <tr>
-                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cycle</th>
-                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Bénéficiaire</th>
-                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Montant</th>
-                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date prévue</th>
-                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Statut</th>
-                </tr>
-              </thead>
-              <tbody class="bg-white divide-y divide-gray-200">
-                <% @tontine.distribution_schedules.order(:cycle).each do |distribution| %>
-                  <tr class="<%= distribution.cycle == @tontine.current_cycle ? 'bg-blue-50' : '' %>">
-                    <td class="px-6 py-4 whitespace-nowrap">
-                      <%= distribution.cycle %>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                      <%= distribution.beneficiary.full_name %>
-                      <% if distribution.beneficiary == current_user %>
-                        <span class="ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                          Vous
-                        </span>
-                      <% end %>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                      <%= number_to_currency(@tontine.contribution_amount * @tontine.members.count) %>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                      <%= l distribution.scheduled_date, format: :long %>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                      <span class="px-2 py-1 text-xs rounded-full <%= distribution_status_color(distribution.status) %>">
-                        <%= distribution.status.humanize %>
-                      </span>
-                    </td>
-                  </tr>
-                <% end %>
-              </tbody>
-            </table>
-          </div>
+  <div class="space-y-6 lg:col-span-2">
+    <% if @tontine.pending? %>
+      <div class="card border-amber-200 bg-amber-50"><div class="card-body text-sm text-amber-900">
+        <h2 class="card-title text-amber-900">Tontine en préparation</h2>
+        <p class="mt-2">Le premier cycle est prévu le <%= l @tontine.start_date, format: :long %>. La tontine démarre lorsque le gestionnaire l'active.</p>
+        <% if is_owner %>
+          <ul class="mt-3 list-disc space-y-1 pl-5">
+            <li>
+              <%= pluralize(@memberships.size, "membre") %> (minimum <%= Tontine::MIN_MEMBERS %>).
+              <%= link_to "Inviter des membres", members_tontine_path(@tontine), class: "underline" %>
+            </li>
+            <li>
+              <%= @tontine.schedule_defined? ? "Ordre des tours défini." : "Ordre des tours non défini : il sera tiré au sort à l'activation." %>
+              <%= link_to "Définir l'ordre", schedule_tontine_path(@tontine), class: "underline" %>
+            </li>
+          </ul>
+        <% end %>
+      </div></div>
+    <% end %>
+
+    <% if @tontine.active? && @current_cycle.positive? %>
+      <% confirmed = @tontine.confirmed_count_for(@current_cycle) %>
+      <% ratio = @memberships.size.positive? ? (confirmed * 100 / @memberships.size) : 0 %>
+      <div class="card"><div class="card-body">
+        <div class="flex items-center justify-between gap-4">
+          <h2 class="card-title">Cycle <%= @current_cycle %> : contributions</h2>
+          <span class="text-sm text-gray-500"><%= confirmed %> / <%= @memberships.size %> confirmées</span>
         </div>
+        <div class="mt-3 h-2 w-full rounded-full bg-gray-100">
+          <div class="h-2 rounded-full bg-green-500" style="width: <%= ratio %>%"></div>
+        </div>
+        <ul class="mt-4 divide-y divide-gray-100 text-sm">
+          <% @memberships.each do |membership| %>
+            <% contribution = @cycle_contributions[membership.user_id] %>
+            <li class="flex items-center justify-between gap-4 py-2">
+              <div class="flex items-center gap-3">
+                <%= avatar(membership.user, size: "h-8 w-8 text-xs") %>
+                <span><%= membership.user.full_name %><%= " (vous)" if membership.user_id == current_user.id %></span>
+              </div>
+              <% if contribution %>
+                <%= link_to tontine_contribution_path(@tontine, contribution) do %><%= status_badge(contribution) %><% end %>
+              <% else %>
+                <span class="badge bg-gray-100 text-gray-600">Non payée</span>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+        <div class="mt-4 text-right">
+          <%= link_to "Historique des contributions", tontine_contributions_path(@tontine), class: "btn-link" %>
+        </div>
+      </div></div>
+    <% end %>
+
+    <% if @pending_contributions.present? %>
+      <div class="card"><div class="card-body">
+        <h2 class="card-title">Contributions à confirmer</h2>
+        <p class="hint">Virements en attente de votre validation.</p>
+        <ul class="mt-3 divide-y divide-gray-100 text-sm">
+          <% @pending_contributions.each do |contribution| %>
+            <li class="flex flex-wrap items-center justify-between gap-2 py-2">
+              <div>
+                <span class="font-medium"><%= contribution.user.full_name %></span>
+                · cycle <%= contribution.cycle_number %> · <%= money(contribution.amount) %>
+                <% if contribution.payment %> · <%= payment_method_label(contribution.payment.payment_method) %><% end %>
+              </div>
+              <div class="flex gap-2">
+                <%= button_to "Confirmer", confirm_tontine_contribution_path(@tontine, contribution), method: :patch, class: "btn btn-success btn-sm", form_class: "inline" %>
+                <%= button_to "Rejeter", reject_tontine_contribution_path(@tontine, contribution), method: :patch, class: "btn btn-danger btn-sm", form_class: "inline",
+                      data: { turbo_confirm: "Rejeter cette contribution ?" } %>
+              </div>
+            </li>
+          <% end %>
+        </ul>
+      </div></div>
+    <% end %>
+
+    <div class="card overflow-hidden">
+      <div class="card-body pb-3">
+        <h2 class="card-title">Tours de distribution</h2>
       </div>
+      <% if @distributions.any? %>
+        <% show_actions = is_owner && @tontine.active? %>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Tour</th><th>Bénéficiaire</th><th>Date prévue</th><th>Montant</th><th>Statut</th>
+              <% if show_actions %><th></th><% end %>
+            </tr>
+          </thead>
+          <tbody>
+            <% @distributions.each do |distribution| %>
+              <tr class="<%= 'bg-indigo-50/60' if distribution.beneficiary_id == current_user.id %>">
+                <td class="font-medium"><%= distribution.cycle_number %></td>
+                <td><%= distribution.beneficiary.full_name %><%= " (vous)" if distribution.beneficiary_id == current_user.id %></td>
+                <td><%= l distribution.scheduled_date, format: :short %></td>
+                <td><%= money(distribution.amount) %></td>
+                <td><%= status_badge(distribution) %></td>
+                <% if show_actions %>
+                  <td class="text-right">
+                    <% if distribution.due? %>
+                      <%= button_to "Marquer versé", distribute_tontine_distribution_path(@tontine, distribution), method: :patch, class: "btn btn-primary btn-sm", form_class: "inline",
+                            data: { turbo_confirm: "Confirmer le versement de #{money(distribution.amount)} à #{distribution.beneficiary.full_name} ?" } %>
+                    <% end %>
+                  </td>
+                <% end %>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <p class="px-6 pb-6 text-sm text-gray-500">
+          L'ordre des tours sera défini avant l'activation.
+          <% if is_owner %><%= link_to "Définir maintenant", schedule_tontine_path(@tontine), class: "btn-link" %><% end %>
+        </p>
+      <% end %>
     </div>
   </div>
 </div>

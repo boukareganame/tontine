@@ -1,0 +1,4 @@
+<p>Bonjour,</p>
+<p>Le tour <strong><%= @distribution.cycle_number %></strong> de la tontine <strong>« <%= @tontine.name %> »</strong> a été versé à
+<strong><%= @beneficiary.full_name %></strong> : <%= number_to_currency(@distribution.amount, unit: "FCFA", format: "%n %u", precision: 0, delimiter: " ") %>.</p>
+<p><a href="<%= @url %>">Voir la tontine</a></p>

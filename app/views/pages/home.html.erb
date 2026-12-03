@@ -1,73 +1,51 @@
-<div class="hero bg-gradient-to-r from-blue-600 to-indigo-800 py-16">
-  <div class="container mx-auto px-4">
-    <div class="text-center">
-      <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Gérez vos tontines en toute simplicité</h1>
-      <p class="text-xl text-white opacity-90 mb-8">Une plateforme moderne pour automatiser et sécuriser vos tontines traditionnelles</p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <%# Use Devise helper for sign up %>
-        <%= link_to "Créer un compte", new_user_registration_path, class: "bg-white text-indigo-800 font-semibold px-6 py-3 rounded-lg shadow-lg hover:bg-opacity-90 transition" %>
-        <%# Use Devise helper for log in %>
-        <%= link_to "Se connecter", new_user_session_path, class: "bg-transparent border-2 border-white text-white font-semibold px-6 py-3 rounded-lg hover:bg-white hover:text-indigo-800 transition" %>
-      </div>
+<% page_title "Accueil" %>
+<section class="-mx-4 -mt-8 bg-linear-to-r from-indigo-700 to-blue-600 px-4 py-16 text-white sm:-mx-6 lg:-mx-8">
+  <div class="mx-auto max-w-3xl text-center">
+    <h1 class="text-4xl font-bold md:text-5xl">Gérez vos tontines en toute simplicité</h1>
+    <p class="mt-4 text-lg text-indigo-100">Une plateforme moderne pour organiser, suivre et sécuriser vos tontines : membres, contributions et tours de distribution au même endroit.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <%= link_to "Créer un compte", new_user_registration_path, class: "btn bg-white text-indigo-700 hover:bg-indigo-50 focus:ring-white" %>
+      <%= link_to "Se connecter", new_user_session_path, class: "btn border-white/60 text-white hover:bg-white/10 focus:ring-white" %>
     </div>
   </div>
-</div>
+</section>
 
-<div class="container mx-auto px-4 py-16">
-  <h2 class="text-3xl font-bold text-center mb-12">Comment ça fonctionne</h2>
-  <div class="grid md:grid-cols-3 gap-8">
-    <div class="text-center p-6 border rounded-lg shadow-sm">
-      <div class="bg-indigo-100 text-indigo-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-        </svg>
-      </div>
-      <h3 class="text-xl font-semibold mb-2">1. Créez votre tontine</h3>
-      <p class="text-gray-600">Définissez les paramètres : montant des contributions, fréquence et invitez les membres.</p>
-    </div>
-    
-    <div class="text-center p-6 border rounded-lg shadow-sm">
-      <div class="bg-indigo-100 text-indigo-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2z" />
-        </svg>
-      </div>
-      <h3 class="text-xl font-semibold mb-2">2. Gérez les contributions</h3>
-      <p class="text-gray-600">Paiements sécurisés et suivi des contributions en temps réel pour tous les membres.</p>
-    </div>
-    
-    <div class="text-center p-6 border rounded-lg shadow-sm">
-      <div class="bg-indigo-100 text-indigo-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-      </div>
-      <h3 class="text-xl font-semibold mb-2">3. Planifiez les distributions</h3>
-      <p class="text-gray-600">Organisez le calendrier des distributions et assurez la transparence pour tous.</p>
-    </div>
+<section class="py-16">
+  <h2 class="mb-10 text-center text-3xl font-bold">Comment ça fonctionne</h2>
+  <div class="grid gap-6 md:grid-cols-3">
+    <div class="card"><div class="card-body text-center">
+      <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100 text-xl font-bold text-indigo-600">1</div>
+      <h3 class="text-lg font-semibold">Créez votre tontine</h3>
+      <p class="mt-2 text-sm text-gray-600">Définissez le montant de la contribution, la fréquence des cycles et la date de début, puis invitez vos membres par e-mail.</p>
+    </div></div>
+    <div class="card"><div class="card-body text-center">
+      <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100 text-xl font-bold text-indigo-600">2</div>
+      <h3 class="text-lg font-semibold">Suivez les contributions</h3>
+      <p class="mt-2 text-sm text-gray-600">Chaque membre paie sa part à chaque cycle, par mobile money ou virement. Tout le monde voit qui est à jour.</p>
+    </div></div>
+    <div class="card"><div class="card-body text-center">
+      <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100 text-xl font-bold text-indigo-600">3</div>
+      <h3 class="text-lg font-semibold">Distribuez les tours</h3>
+      <p class="mt-2 text-sm text-gray-600">L'ordre des bénéficiaires est fixé avant le démarrage. À chaque cycle, la cagnotte est versée au membre dont c'est le tour.</p>
+    </div></div>
   </div>
-</div>
+</section>
 
-<div class="bg-gray-100 py-16">
-  <div class="container mx-auto px-4">
-    <h2 class="text-3xl font-bold text-center mb-12">Pourquoi choisir notre plateforme ?</h2>
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-      <div class="bg-white p-6 rounded-lg shadow-sm">
-        <h3 class="text-xl font-semibold mb-3">Automatisation</h3>
-        <p class="text-gray-600">Calculs automatiques des contributions et des distributions sans erreur.</p>
-      </div>
-      <div class="bg-white p-6 rounded-lg shadow-sm">
-        <h3 class="text-xl font-semibold mb-3">Sécurité</h3>
-        <p class="text-gray-600">Transactions sécurisées et traçabilité complète des opérations.</p>
-      </div>
-      <div class="bg-white p-6 rounded-lg shadow-sm">
-        <h3 class="text-xl font-semibold mb-3">Transparence</h3>
-        <p class="text-gray-600">Accès en temps réel à toutes les informations pour tous les membres.</p>
-      </div>
-      <div class="bg-white p-6 rounded-lg shadow-sm">
-        <h3 class="text-xl font-semibold mb-3">Communication</h3>
-        <p class="text-gray-600">Notifications automatiques pour les échéances et les événements importants.</p>
-      </div>
+<section class="-mx-4 bg-white px-4 py-16 sm:-mx-6 lg:-mx-8">
+  <div class="mx-auto max-w-5xl">
+    <h2 class="mb-10 text-center text-3xl font-bold">Pourquoi choisir Tontine Faso ?</h2>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <% {
+        "Automatisation" => "Calcul automatique des cycles, des cagnottes et du calendrier des tours.",
+        "Transparence" => "Chaque membre voit l'état des contributions et l'ordre des tours en temps réel.",
+        "Sécurité" => "Les membres et l'ordre des tours sont figés dès l'activation : aucune modification en cours de route.",
+        "Communication" => "Invitations par e-mail, lien à partager et notifications à chaque versement."
+      }.each do |title, text| %>
+        <div class="rounded-lg bg-gray-50 p-6">
+          <h3 class="font-semibold"><%= title %></h3>
+          <p class="mt-2 text-sm text-gray-600"><%= text %></p>
+        </div>
+      <% end %>
     </div>
   </div>
-</div>
+</section>

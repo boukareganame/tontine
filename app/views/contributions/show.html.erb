@@ -1,0 +1,50 @@
+<% page_title "Reçu · #{@tontine.name}" %>
+<div class="mx-auto max-w-xl">
+  <nav class="mb-4 text-sm text-gray-500">
+    <%= link_to @tontine.name, @tontine, class: "hover:underline" %>
+    <span class="mx-1">/</span>
+    <%= link_to "Contributions", tontine_contributions_path(@tontine), class: "hover:underline" %>
+    <span class="mx-1">/</span>
+    <span class="text-gray-900">Cycle <%= @contribution.cycle_number %></span>
+  </nav>
+
+  <div class="card"><div class="card-body">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h1 class="text-xl font-bold">Contribution de <%= @contribution.user.full_name %></h1>
+        <p class="text-sm text-gray-500">Tontine « <%= @tontine.name %> » · cycle <%= @contribution.cycle_number %></p>
+      </div>
+      <%= status_badge(@contribution) %>
+    </div>
+
+    <dl class="mt-6 divide-y divide-gray-100 text-sm">
+      <div class="flex justify-between gap-4 py-2"><dt class="text-gray-500">Montant</dt><dd class="font-medium"><%= money(@contribution.amount) %></dd></div>
+      <div class="flex justify-between gap-4 py-2"><dt class="text-gray-500">Enregistrée le</dt><dd class="font-medium"><%= l @contribution.created_at, format: :long %></dd></div>
+      <% if @contribution.confirmed_at %>
+        <div class="flex justify-between gap-4 py-2"><dt class="text-gray-500">Confirmée le</dt><dd class="font-medium"><%= l @contribution.confirmed_at, format: :long %></dd></div>
+      <% end %>
+      <% if @payment %>
+        <div class="flex justify-between gap-4 py-2"><dt class="text-gray-500">Moyen de paiement</dt><dd class="font-medium"><%= payment_method_label(@payment.payment_method) %></dd></div>
+        <div class="flex justify-between gap-4 py-2"><dt class="text-gray-500">Paiement</dt><dd><%= status_badge(@payment) %></dd></div>
+        <% if @payment.transaction_id %>
+          <div class="flex justify-between gap-4 py-2"><dt class="text-gray-500">Référence</dt><dd class="font-mono text-xs"><%= @payment.transaction_id %></dd></div>
+        <% end %>
+        <% if @payment.error_message %>
+          <div class="flex justify-between gap-4 py-2"><dt class="text-gray-500">Motif</dt><dd class="text-red-700"><%= @payment.error_message %></dd></div>
+        <% end %>
+      <% end %>
+    </dl>
+
+    <% if @contribution.pending? %>
+      <% if current_user.owns?(@tontine) %>
+        <div class="mt-6 flex flex-wrap justify-end gap-2 border-t border-gray-100 pt-5">
+          <%= button_to "Rejeter", reject_tontine_contribution_path(@tontine, @contribution), method: :patch, class: "btn btn-danger", form_class: "inline",
+                data: { turbo_confirm: "Rejeter cette contribution ?" } %>
+          <%= button_to "Confirmer la réception", confirm_tontine_contribution_path(@tontine, @contribution), method: :patch, class: "btn btn-success", form_class: "inline" %>
+        </div>
+      <% else %>
+        <p class="mt-6 rounded-md bg-amber-50 p-3 text-sm text-amber-800">En attente de confirmation par le gestionnaire.</p>
+      <% end %>
+    <% end %>
+  </div></div>
+</div>

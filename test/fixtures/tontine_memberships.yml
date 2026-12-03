@@ -1,11 +1,20 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+epargne_awa:
+  user: awa
+  tontine: epargne
 
-# This model initially had no columns defined. If you add columns to the
-# model remove the "{}" from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
-one: {}
-# column: value
-#
-two: {}
-# column: value
+epargne_issa:
+  user: issa
+  tontine: epargne
+  received_fund: true
+
+epargne_fatou:
+  user: fatou
+  tontine: epargne
+
+projet_awa:
+  user: awa
+  tontine: projet
+
+projet_issa:
+  user: issa
+  tontine: projet

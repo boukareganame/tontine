@@ -1,25 +1,20 @@
-## Contrôleur de pages statiques - app/controllers/pages_controller.rb
 class PagesController < ApplicationController
-    #skip_before_action :authenticate_user!, only: [:home, :about, :contact]
-    
-    def home
-    end
-    
-    def about
-    end
-    
-    def contact
-    end
-    
-    def dashboard
-      @my_tontines = current_user.owned_tontines
-      @joined_tontines = current_user.tontines
-      @pending_contributions = current_user.contributions.where(status: :pending)
-      @upcoming_distributions = DistributionSchedule.joins(:tontine)
-                                                  .where(tontine: { id: current_user.tontines.pluck(:id) })
-                                                  .where(status: :scheduled)
-                                                  .where('scheduled_date > ?', Date.today)
-                                                  .order(scheduled_date: :asc)
-                                                  .limit(5)
-    end
+  skip_before_action :authenticate_user!, only: :home
+
+  def home
+    redirect_to dashboard_path if user_signed_in?
   end
+
+  def dashboard
+    @owned_tontines = current_user.owned_tontines.recent.includes(:owner, :tontine_memberships)
+    @joined_tontines = current_user.tontines.where.not(owner_id: current_user.id).recent.includes(:owner, :tontine_memberships)
+    @due_tontines = current_user.tontines_with_due_contribution
+
+    upcoming = DistributionSchedule.scheduled.joins(:tontine).merge(Tontine.active)
+    @upcoming_distributions = upcoming.where(tontine_id: current_user.tontine_ids)
+                                      .includes(:tontine, :beneficiary)
+                                      .order(:scheduled_date)
+                                      .limit(5)
+    @next_distribution = upcoming.where(beneficiary_id: current_user.id).includes(:tontine).order(:scheduled_date).first
+  end
+end

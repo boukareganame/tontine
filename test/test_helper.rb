@@ -10,6 +10,13 @@ module ActiveSupport
     # Setup all fixtures in test/fixtures/*.yml for all tests in alphabetical order.
     fixtures :all
 
-    # Add more helper methods to be used by all tests here...
+    # Date de référence des fixtures : la tontine « epargne » (mensuelle, démarrée le 10/01/2025) est au cycle 2
+    REFERENCE_DATE = Date.new(2025, 2, 20)
+  end
+end
+
+module ActionDispatch
+  class IntegrationTest
+    include Devise::Test::IntegrationHelpers
   end
 end

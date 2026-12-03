@@ -1,0 +1,5 @@
+Bonjour <%= @user.first_name %>,
+
+Votre contribution pour le cycle <%= @tontine.current_cycle %> de la tontine « <%= @tontine.name %> » est attendue (<%= number_to_currency(@tontine.contribution_amount, unit: "FCFA", format: "%n %u", precision: 0, delimiter: " ") %>).
+
+Payer ma contribution : <%= @url %>

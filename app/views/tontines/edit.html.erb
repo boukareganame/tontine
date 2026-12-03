@@ -1,0 +1,20 @@
+<% page_title "Modifier · #{@tontine.name}" %>
+<div class="mx-auto max-w-2xl">
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold">Modifier la tontine</h1>
+    <p class="text-sm text-gray-500"><%= @tontine.name %></p>
+  </div>
+  <div class="card"><div class="card-body">
+    <%= render "form", tontine: @tontine %>
+  </div></div>
+
+  <% if @tontine.deletable? %>
+    <div class="card mt-6 border-red-200"><div class="card-body flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h2 class="font-semibold text-red-700">Supprimer la tontine</h2>
+        <p class="text-sm text-gray-500">Possible uniquement tant qu'aucune contribution n'a été confirmée.</p>
+      </div>
+      <%= button_to "Supprimer", @tontine, method: :delete, class: "btn btn-danger", form_class: "inline", data: { turbo_confirm: "Supprimer définitivement « #{@tontine.name} » ?" } %>
+    </div></div>
+  <% end %>
+</div>

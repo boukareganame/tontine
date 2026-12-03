@@ -1,11 +1,15 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+projet_fatou:
+  tontine: projet
+  sender: awa
+  email: fatou@example.com
+  token: tokenfatou123
+  status: pending
+  expires_at: <%= 7.days.from_now.to_fs(:db) %>
 
-# This model initially had no columns defined. If you add columns to the
-# model remove the "{}" from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
-one: {}
-# column: value
-#
-two: {}
-# column: value
+projet_expired:
+  tontine: projet
+  sender: awa
+  email: vieux@example.com
+  token: tokenexpired456
+  status: pending
+  expires_at: 2024-01-01 00:00:00

@@ -1,0 +1,23 @@
+<%= link_to tontine, class: "card block transition hover:border-indigo-300 hover:shadow" do %>
+  <div class="card-body flex items-start justify-between gap-4">
+    <div class="min-w-0">
+      <div class="flex flex-wrap items-center gap-2">
+        <h3 class="truncate font-semibold text-gray-900"><%= tontine.name %></h3>
+        <%= status_badge(tontine) %>
+      </div>
+      <p class="mt-1 text-sm text-gray-500">
+        <%= money(tontine.contribution_amount) %> · <%= frequency_label(tontine.frequency) %> ·
+        <%= pluralize(tontine.tontine_memberships.size, "membre") %>
+        <% unless current_user.owns?(tontine) %> · gérée par <%= tontine.owner.full_name %><% end %>
+      </p>
+    </div>
+    <div class="shrink-0 text-right text-sm">
+      <% if tontine.active? %>
+        <div class="stat-label">Cycle</div>
+        <div class="font-semibold"><%= tontine.current_cycle %> / <%= tontine.tontine_memberships.size %></div>
+      <% elsif tontine.pending? %>
+        <div class="text-gray-500">Démarre le <%= l tontine.start_date, format: :short %></div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

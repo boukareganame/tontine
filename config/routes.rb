@@ -1,39 +1,34 @@
-# 4. Routes (config/routes.rb)
 Rails.application.routes.draw do
-  devise_for :users, controllers: { registrations: 'users/registrations' }
-  devise_for :installs
-  # Pages statiques
-  root 'pages#home'
-  get '/about', to: 'pages#about'
-  get '/contact', to: 'pages#contact'
-  get '/dashboard', to: 'pages#dashboard'
-  
-  # Sessions
-  get '/login', to: 'sessions#new'
-  post '/login', to: 'sessions#create'
-  delete '/logout', to: 'sessions#destroy'
-  
-  # Utilisateurs
-  resources :users, except: [:index, :destroy]
-  
-  # Tontines et ressources associées
+  devise_for :users
+
+  root "pages#home"
+  get "/dashboard", to: "pages#dashboard", as: :dashboard
+
   resources :tontines do
     member do
-      get 'manage_members'
-      patch 'activate'
-      get 'schedule_distribution'
-      post 'create_distribution'
+      get :members
+      get :schedule
+      post :schedule, action: :save_schedule, as: :save_schedule
+      patch :activate
+      patch :close
     end
-    
-    resources :contributions, only: [:new, :create, :show] do
+
+    resources :invitations, only: %i[create destroy]
+    resources :memberships, only: :destroy
+    resources :contributions, only: %i[index new create show] do
       member do
-        patch 'confirm'
+        patch :confirm
+        patch :reject
       end
     end
-    
-    resources :invitations, only: [:create]
+    resources :distributions, only: [] do
+      patch :distribute, on: :member
+    end
   end
-  
-  # Acceptation des invitations
-  get '/invitations/:token/accept', to: 'invitations#accept', as: 'accept_invitation'
+
+  # Acceptation d'une invitation par son jeton (page de présentation puis action explicite)
+  get "/invitations/:token", to: "invitations#show", as: :invitation
+  post "/invitations/:token/accept", to: "invitations#accept", as: :accept_invitation
+
+  get "up" => "rails/health#show", as: :rails_health_check
 end

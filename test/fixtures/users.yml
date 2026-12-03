@@ -1,11 +1,24 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# Mot de passe de tous les comptes : « password »
+awa:
+  email: awa@example.com
+  full_name: Awa Ouédraogo
+  phone_number: "+226 70 00 00 01"
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password") %>
 
-# This model initially had no columns defined. If you add columns to the
-# model remove the "{}" from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
-one: {}
-# column: value
-#
-two: {}
-# column: value
+issa:
+  email: issa@example.com
+  full_name: Issa Kaboré
+  phone_number: "+226 70 00 00 02"
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password") %>
+
+fatou:
+  email: fatou@example.com
+  full_name: Fatou Sawadogo
+  phone_number: "+226 70 00 00 03"
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password") %>
+
+moussa:
+  email: moussa@example.com
+  full_name: Moussa Traoré
+  phone_number: "+226 70 00 00 04"
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password") %>

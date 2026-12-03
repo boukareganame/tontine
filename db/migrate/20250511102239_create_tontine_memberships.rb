@@ -9,6 +9,6 @@ class CreateTontineMemberships < ActiveRecord::Migration[6.1]
 
       t.timestamps
     end
-    add_index :tontine_memberships, [:user_id, :tontine_id], unique: true
+    add_index :tontine_memberships, [ :user_id, :tontine_id ], unique: true
   end
 end

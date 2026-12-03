@@ -1,11 +1,15 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+awa_c1_payment:
+  user: awa
+  contribution: awa_c1
+  amount: 5000
+  payment_method: orange_money
+  transaction_id: SIM-TEST0001
+  status: completed
+  completed_at: 2025-01-05 09:00:00
 
-# This model initially had no columns defined. If you add columns to the
-# model remove the "{}" from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
-one: {}
-# column: value
-#
-two: {}
-# column: value
+issa_c2_payment:
+  user: issa
+  contribution: issa_c2
+  amount: 5000
+  payment_method: bank_transfer
+  status: processing

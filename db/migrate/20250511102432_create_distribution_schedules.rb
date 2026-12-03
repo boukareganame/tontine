@@ -12,6 +12,6 @@ class CreateDistributionSchedules < ActiveRecord::Migration[6.1]
 
       t.timestamps
     end
-    add_index :distribution_schedules, [:tontine_id, :cycle_number], unique: true
+    add_index :distribution_schedules, [ :tontine_id, :cycle_number ], unique: true
   end
 end

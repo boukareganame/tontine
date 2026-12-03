@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_05_11_112418) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_03_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -43,18 +43,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_11_112418) do
     t.index ["tontine_id"], name: "index_distribution_schedules_on_tontine_id"
   end
 
-  create_table "installs", force: :cascade do |t|
-    t.string "email", default: "", null: false
-    t.string "encrypted_password", default: "", null: false
-    t.string "reset_password_token"
-    t.datetime "reset_password_sent_at"
-    t.datetime "remember_created_at"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["email"], name: "index_installs_on_email", unique: true
-    t.index ["reset_password_token"], name: "index_installs_on_reset_password_token", unique: true
-  end
-
   create_table "invitations", force: :cascade do |t|
     t.bigint "tontine_id", null: false
     t.bigint "sender_id", null: false
@@ -67,6 +55,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_11_112418) do
     t.datetime "updated_at", null: false
     t.index ["sender_id"], name: "index_invitations_on_sender_id"
     t.index ["token"], name: "index_invitations_on_token", unique: true
+    t.index ["tontine_id", "email"], name: "index_pending_invitations_on_tontine_and_email", unique: true, where: "(status = 0)"
     t.index ["tontine_id"], name: "index_invitations_on_tontine_id"
   end
 
@@ -104,7 +93,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_11_112418) do
     t.decimal "contribution_amount", precision: 10, scale: 2, null: false
     t.string "frequency", null: false
     t.date "start_date", null: false
-    t.date "end_date", null: false
+    t.date "end_date"
     t.integer "status", default: 0
     t.bigint "owner_id", null: false
     t.datetime "created_at", null: false

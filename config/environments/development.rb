@@ -40,6 +40,10 @@ Rails.application.configure do
   # Set localhost to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = { host: "localhost", port: 3000 }
 
+  # Pas de SMTP en dev : chaque e-mail est ecrit dans tmp/mails/.
+  config.action_mailer.delivery_method = :file
+  config.action_mailer.file_settings = { location: Rails.root.join("tmp/mails") }
+
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
 

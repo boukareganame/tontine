@@ -1,62 +1,83 @@
-## Contrôleur de contributions - app/controllers/contributions_controller.rb
 class ContributionsController < ApplicationController
-    before_action :set_tontine
-    before_action :set_contribution, only: [:show, :confirm]
-    
-    def new
-      @contribution = @tontine.contributions.build(user: current_user, cycle_number: @tontine.current_cycle)
-      @payment = Payment.new
+  include TontineScoped
+
+  before_action :set_tontine, :ensure_member
+  before_action :set_contribution, only: %i[show confirm reject]
+  before_action :ensure_owner, only: %i[confirm reject]
+
+  def index
+    @contributions = @tontine.contributions.includes(:user, :payment).order(cycle_number: :desc, created_at: :desc)
+  end
+
+  def new
+    unless @tontine.active? && @tontine.current_cycle.positive?
+      return redirect_to(@tontine, alert: "Les contributions ne sont possibles que pour une tontine active.")
     end
-    
-    def create
-      @contribution = @tontine.contributions.build(contribution_params)
-      @contribution.user = current_user
-      
-      if @contribution.save
-        # Créer un paiement associé à cette contribution
-        @payment = current_user.payments.create(
-          amount: @contribution.amount,
-          payment_method: params[:payment_method],
-          contribution: @contribution,
-          status: :initiated
-        )
-        
-        # Traiter le paiement (dans un environnement réel, cela impliquerait une redirection vers un service de paiement)
-        if @payment.process_payment
-          redirect_to tontine_path(@tontine), notice: "Contribution enregistrée et paiement traité avec succès!"
-        else
-          redirect_to tontine_path(@tontine), alert: "Contribution enregistrée mais problème avec le paiement: #{@payment.error_message}"
-        end
-      else
-        @payment = Payment.new
-        render :new
-      end
+
+    existing = @tontine.contribution_for(current_user)
+    return redirect_to(tontine_contribution_path(@tontine, existing), notice: "Vous avez déjà une contribution pour ce cycle.") if existing
+
+    @contribution = build_contribution
+    @payment = Payment.new(payment_method: :orange_money)
+  end
+
+  # Le montant et le cycle sont imposés par la tontine ; le membre ne choisit que le moyen de paiement
+  def create
+    @contribution = build_contribution
+    @payment = current_user.payments.build(amount: @contribution.amount, payment_method: payment_method_param)
+
+    Contribution.transaction do
+      @contribution.save!
+      @payment.contribution = @contribution
+      @payment.save!
+      @payment.process!
     end
-    
-    def show
+
+    notice = if @contribution.confirmed?
+      "Contribution enregistrée et confirmée. Merci !"
+    else
+      "Contribution enregistrée. Elle sera confirmée par le gestionnaire à réception du virement."
     end
-    
-    # Action pour confirmer manuellement une contribution (pour les administrateurs)
-    def confirm
-      if current_user.owns?(@tontine) && @contribution.pending?
-        @contribution.confirm!
-        redirect_to tontine_path(@tontine), notice: "Contribution confirmée avec succès!"
-      else
-        redirect_to tontine_path(@tontine), alert: "Impossible de confirmer cette contribution."
-      end
-    end
-    
-    private
-    
-    def set_tontine
-      @tontine = Tontine.find(params[:tontine_id])
-    end
-    
-    def set_contribution
-      @contribution = @tontine.contributions.find(params[:id])
-    end
-    
-    def contribution_params
-      params.require(:contribution).permit(:amount, :cycle_number)
+    redirect_to tontine_contribution_path(@tontine, @contribution), notice: notice
+  rescue ActiveRecord::RecordInvalid
+    flash.now[:alert] = (@contribution.errors.full_messages + @payment.errors.full_messages).uniq.to_sentence
+    render :new, status: :unprocessable_entity
+  end
+
+  def show
+    @payment = @contribution.payment
+  end
+
+  def confirm
+    if @contribution.pending?
+      @contribution.confirm!
+      redirect_back_or_to @tontine, notice: "Contribution de #{@contribution.user.full_name} confirmée."
+    else
+      redirect_back_or_to @tontine, alert: "Cette contribution n'est pas en attente."
     end
   end
+
+  def reject
+    if @contribution.pending?
+      @contribution.reject!
+      redirect_back_or_to @tontine, notice: "Contribution de #{@contribution.user.full_name} rejetée."
+    else
+      redirect_back_or_to @tontine, alert: "Cette contribution n'est pas en attente."
+    end
+  end
+
+  private
+
+  def set_contribution
+    @contribution = @tontine.contributions.find(params[:id])
+  end
+
+  def build_contribution
+    @tontine.contributions.build(user: current_user, cycle_number: @tontine.current_cycle, amount: @tontine.contribution_amount)
+  end
+
+  def payment_method_param
+    method = params.dig(:payment, :payment_method).to_s
+    Payment.payment_methods.key?(method) ? method : nil
+  end
+end

@@ -11,6 +11,6 @@ class CreateContributions < ActiveRecord::Migration[6.1]
 
       t.timestamps
     end
-    add_index :contributions, [:user_id, :tontine_id, :cycle_number], unique: true
+    add_index :contributions, [ :user_id, :tontine_id, :cycle_number ], unique: true
   end
 end

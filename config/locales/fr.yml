@@ -1,0 +1,267 @@
+fr:
+  date:
+    abbr_day_names: [dim, lun, mar, mer, jeu, ven, sam]
+    abbr_month_names: [~, jan., fév., mars, avr., mai, juin, juil., août, sept., oct., nov., déc.]
+    day_names: [dimanche, lundi, mardi, mercredi, jeudi, vendredi, samedi]
+    formats:
+      default: "%d/%m/%Y"
+      long: "%-d %B %Y"
+      short: "%-d %b %Y"
+    month_names: [~, janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+    order:
+      - :day
+      - :month
+      - :year
+  time:
+    am: am
+    pm: pm
+    formats:
+      default: "%d/%m/%Y %H:%M"
+      long: "%-d %B %Y à %H:%M"
+      short: "%-d %b %Y à %H:%M"
+  datetime:
+    distance_in_words:
+      about_x_hours:
+        one: environ une heure
+        other: environ %{count} heures
+      about_x_months:
+        one: environ un mois
+        other: environ %{count} mois
+      about_x_years:
+        one: environ un an
+        other: environ %{count} ans
+      almost_x_years:
+        one: presque un an
+        other: presque %{count} ans
+      half_a_minute: une demi-minute
+      less_than_x_minutes:
+        one: moins d'une minute
+        other: moins de %{count} minutes
+      less_than_x_seconds:
+        one: moins d'une seconde
+        other: moins de %{count} secondes
+      over_x_years:
+        one: plus d'un an
+        other: plus de %{count} ans
+      x_days:
+        one: un jour
+        other: "%{count} jours"
+      x_minutes:
+        one: une minute
+        other: "%{count} minutes"
+      x_months:
+        one: un mois
+        other: "%{count} mois"
+      x_years:
+        one: un an
+        other: "%{count} ans"
+      x_seconds:
+        one: une seconde
+        other: "%{count} secondes"
+  number:
+    format:
+      delimiter: " "
+      precision: 2
+      separator: ","
+      significant: false
+      strip_insignificant_zeros: false
+    currency:
+      format:
+        delimiter: " "
+        format: "%n %u"
+        precision: 0
+        separator: ","
+        unit: FCFA
+    percentage:
+      format:
+        delimiter: ""
+        format: "%n %"
+    human:
+      format:
+        delimiter: ""
+        precision: 3
+        significant: true
+        strip_insignificant_zeros: true
+      storage_units:
+        format: "%n %u"
+        units:
+          byte:
+            one: octet
+            other: octets
+          kb: ko
+          mb: Mo
+          gb: Go
+          tb: To
+  support:
+    array:
+      last_word_connector: " et "
+      two_words_connector: " et "
+      words_connector: ", "
+  helpers:
+    select:
+      prompt: Veuillez sélectionner
+    submit:
+      create: Créer %{model}
+      submit: Enregistrer %{model}
+      update: Modifier %{model}
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      accepted: doit être accepté(e)
+      blank: doit être rempli(e)
+      present: doit être vide
+      confirmation: ne concorde pas avec %{attribute}
+      empty: doit être rempli(e)
+      equal_to: doit être égal à %{count}
+      even: doit être pair
+      exclusion: n'est pas disponible
+      greater_than: doit être supérieur à %{count}
+      greater_than_or_equal_to: doit être supérieur ou égal à %{count}
+      in: doit être compris entre %{count}
+      inclusion: n'est pas inclus(e) dans la liste
+      invalid: n'est pas valide
+      less_than: doit être inférieur à %{count}
+      less_than_or_equal_to: doit être inférieur ou égal à %{count}
+      model_invalid: "La validation a échoué : %{errors}"
+      not_a_number: n'est pas un nombre
+      not_an_integer: doit être un nombre entier
+      odd: doit être impair
+      other_than: doit être différent de %{count}
+      required: doit exister
+      taken: n'est pas disponible
+      too_long:
+        one: est trop long (pas plus d'un caractère)
+        other: est trop long (pas plus de %{count} caractères)
+      too_short:
+        one: est trop court (au moins un caractère)
+        other: est trop court (au moins %{count} caractères)
+      wrong_length:
+        one: ne fait pas la bonne longueur (doit comporter un seul caractère)
+        other: ne fait pas la bonne longueur (doit comporter %{count} caractères)
+      # Devise
+      already_confirmed: a déjà été validé(e), veuillez essayer de vous connecter
+      confirmation_period_expired: doit être confirmé(e) en moins de %{period}, veuillez en faire une nouvelle demande
+      expired: a expiré, veuillez en faire une nouvelle demande
+      not_found: n'a pas été trouvé(e)
+      not_locked: n'était pas verrouillé(e)
+      not_saved:
+        one: "une erreur a empêché ce (cette) %{resource} d'être enregistré(e) :"
+        other: "%{count} erreurs ont empêché ce (cette) %{resource} d'être enregistré(e) :"
+    template:
+      body: "Veuillez vérifier les champs suivants :"
+      header:
+        one: "Impossible d'enregistrer ce(tte) %{model} : 1 erreur"
+        other: "Impossible d'enregistrer ce(tte) %{model} : %{count} erreurs"
+  activerecord:
+    errors:
+      messages:
+        record_invalid: "La validation a échoué : %{errors}"
+        restrict_dependent_destroy:
+          has_one: Vous ne pouvez pas supprimer l'enregistrement car un(e) %{record} dépendant(e) existe
+          has_many: Vous ne pouvez pas supprimer l'enregistrement parce que les %{record} dépendants existent
+    models:
+      user:
+        one: Utilisateur
+        other: Utilisateurs
+      tontine:
+        one: Tontine
+        other: Tontines
+      tontine_membership:
+        one: Adhésion
+        other: Adhésions
+      contribution:
+        one: Contribution
+        other: Contributions
+      distribution_schedule:
+        one: Tour de distribution
+        other: Tours de distribution
+      invitation:
+        one: Invitation
+        other: Invitations
+      payment:
+        one: Paiement
+        other: Paiements
+    attributes:
+      user:
+        email: Adresse e-mail
+        password: Mot de passe
+        password_confirmation: Confirmation du mot de passe
+        current_password: Mot de passe actuel
+        remember_me: Se souvenir de moi
+        reset_password_token: Jeton de réinitialisation
+        full_name: Nom complet
+        phone_number: Numéro de téléphone
+      tontine:
+        name: Nom
+        description: Description
+        contribution_amount: Montant de la contribution
+        frequency: Fréquence
+        start_date: Date de début
+        end_date: Date de fin
+        status: Statut
+        owner: Gestionnaire
+      tontine_membership:
+        user: Membre
+        user_id: Membre
+        received_fund: Fonds reçus
+      contribution:
+        amount: Montant
+        cycle_number: Cycle
+        status: Statut
+        user: Membre
+      distribution_schedule:
+        beneficiary: Bénéficiaire
+        beneficiary_id: Bénéficiaire
+        cycle_number: Cycle
+        scheduled_date: Date prévue
+        amount: Montant
+        status: Statut
+      invitation:
+        email: Adresse e-mail
+        token: Jeton
+        status: Statut
+        expires_at: Date d'expiration
+      payment:
+        amount: Montant
+        payment_method: Moyen de paiement
+        status: Statut
+        transaction_id: Référence
+  enums:
+    tontine:
+      status:
+        pending: En attente
+        active: Active
+        completed: Terminée
+        cancelled: Annulée
+      frequency:
+        daily: Quotidienne
+        weekly: Hebdomadaire
+        biweekly: Toutes les deux semaines
+        monthly: Mensuelle
+    contribution:
+      status:
+        pending: En attente
+        confirmed: Confirmée
+        rejected: Rejetée
+    distribution_schedule:
+      status:
+        scheduled: Programmé
+        distributed: Versé
+        cancelled: Annulé
+    invitation:
+      status:
+        pending: En attente
+        accepted: Acceptée
+        declined: Refusée
+        expired: Expirée
+    payment:
+      status:
+        initiated: Initié
+        processing: En cours
+        completed: Effectué
+        failed: Échoué
+      payment_method:
+        ligdicash: LigdiCash
+        orange_money: Orange Money
+        mobile_money: Mobile Money
+        bank_transfer: Virement bancaire

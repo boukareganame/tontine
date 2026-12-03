@@ -1,0 +1,119 @@
+<% page_title "Membres · #{@tontine.name}" %>
+<nav class="mb-4 text-sm text-gray-500">
+  <%= link_to "Mes tontines", tontines_path, class: "hover:underline" %>
+  <span class="mx-1">/</span>
+  <%= link_to @tontine.name, @tontine, class: "hover:underline" %>
+  <span class="mx-1">/</span>
+  <span class="text-gray-900">Membres</span>
+</nav>
+
+<div class="mb-6 flex flex-wrap items-start justify-between gap-4">
+  <div>
+    <h1 class="text-2xl font-bold">Membres de <%= @tontine.name %></h1>
+    <p class="text-sm text-gray-500">Invitez vos membres par e-mail. Chaque invitation est valable 7 jours.</p>
+  </div>
+  <%= link_to "Retour à la tontine", @tontine, class: "btn btn-secondary" %>
+</div>
+
+<div class="grid gap-6 lg:grid-cols-3">
+  <div class="space-y-6 lg:col-span-2">
+    <div class="card overflow-hidden">
+      <div class="card-body flex flex-wrap items-center justify-between gap-2 pb-3">
+        <h2 class="card-title">Membres actuels (<%= @memberships.size %>)</h2>
+        <% if @tontine.pending? && @memberships.size >= Tontine::MIN_MEMBERS %>
+          <%= link_to "Définir l'ordre des tours", schedule_tontine_path(@tontine), class: "btn-link" %>
+        <% end %>
+      </div>
+      <table class="table">
+        <thead>
+          <tr><th>Membre</th><th>Contact</th><th>Tour</th><% if @tontine.pending? %><th></th><% end %></tr>
+        </thead>
+        <tbody>
+          <% @memberships.each do |membership| %>
+            <tr>
+              <td>
+                <div class="flex items-center gap-3">
+                  <%= avatar(membership.user, size: "h-8 w-8 text-xs") %>
+                  <div>
+                    <div class="font-medium"><%= membership.user.full_name %></div>
+                    <% if membership.owner? %><span class="badge bg-indigo-100 text-indigo-700">Gestionnaire</span><% end %>
+                  </div>
+                </div>
+              </td>
+              <td class="text-gray-600">
+                <%= membership.user.email %><br>
+                <span class="text-xs"><%= membership.user.phone_number %></span>
+              </td>
+              <td>
+                <% if (distribution = membership.distribution) %>
+                  Tour <%= distribution.cycle_number %> · <%= l distribution.scheduled_date, format: :short %>
+                <% else %>
+                  <span class="text-gray-400">À définir</span>
+                <% end %>
+              </td>
+              <% if @tontine.pending? %>
+                <td class="text-right">
+                  <% if membership.removable? %>
+                    <%= button_to "Retirer", tontine_membership_path(@tontine, membership), method: :delete, class: "btn btn-danger btn-sm", form_class: "inline",
+                          data: { turbo_confirm: "Retirer #{membership.user.full_name} de la tontine ?" } %>
+                  <% end %>
+                </td>
+              <% end %>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <% if @invitations.any? %>
+      <div class="card overflow-hidden">
+        <div class="card-body pb-3">
+          <h2 class="card-title">Invitations en attente (<%= @invitations.size %>)</h2>
+          <p class="hint">Le lien peut être copié et transmis directement (WhatsApp, SMS) si l'e-mail n'arrive pas.</p>
+        </div>
+        <table class="table">
+          <thead><tr><th>E-mail</th><th>Expire le</th><th>Lien</th><th></th></tr></thead>
+          <tbody>
+            <% @invitations.each do |invitation| %>
+              <tr>
+                <td><%= invitation.email %></td>
+                <td class="<%= 'text-red-600' if invitation.expired? %>">
+                  <%= l invitation.expires_at.to_date, format: :short %><%= " (expirée)" if invitation.expired? %>
+                </td>
+                <td>
+                  <div class="flex items-center gap-2" data-controller="clipboard">
+                    <input type="text" readonly value="<%= invitation_url(invitation.token) %>" data-clipboard-target="source" class="input max-w-xs text-xs">
+                    <button type="button" class="btn btn-secondary btn-sm" data-action="clipboard#copy" data-clipboard-target="button">Copier</button>
+                  </div>
+                </td>
+                <td class="text-right">
+                  <%= button_to "Annuler", tontine_invitation_path(@tontine, invitation), method: :delete, class: "btn btn-secondary btn-sm", form_class: "inline" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+  </div>
+
+  <div>
+    <% if @tontine.pending? %>
+      <div class="card"><div class="card-body">
+        <h2 class="card-title">Inviter un membre</h2>
+        <%= form_with(model: [ @tontine, @invitation ], class: "mt-4 space-y-3") do |form| %>
+          <div>
+            <%= form.label :email, "Adresse e-mail", class: "label" %>
+            <%= form.email_field :email, class: "input", placeholder: "membre@exemple.com", required: true %>
+          </div>
+          <%= form.submit "Envoyer l'invitation", class: "btn btn-primary w-full" %>
+        <% end %>
+        <p class="hint mt-3">La personne devra créer un compte (ou se connecter) puis accepter l'invitation.</p>
+      </div></div>
+    <% else %>
+      <div class="card border-amber-200 bg-amber-50"><div class="card-body text-sm text-amber-900">
+        La tontine a démarré : la liste des membres est figée.
+      </div></div>
+    <% end %>
+  </div>
+</div>

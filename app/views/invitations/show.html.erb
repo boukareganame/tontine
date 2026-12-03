@@ -1,0 +1,32 @@
+<% page_title "Invitation" %>
+<div class="mx-auto max-w-lg">
+  <div class="card"><div class="card-body text-center">
+    <h1 class="text-2xl font-bold">Invitation à rejoindre « <%= @tontine.name %> »</h1>
+    <p class="mt-2 text-sm text-gray-600"><%= @invitation.sender.full_name %> vous invite à participer à cette tontine.</p>
+
+    <dl class="mt-6 grid grid-cols-2 gap-4 text-left text-sm">
+      <div><dt class="stat-label">Contribution</dt><dd class="font-medium"><%= money(@tontine.contribution_amount) %></dd></div>
+      <div><dt class="stat-label">Fréquence</dt><dd class="font-medium"><%= frequency_label(@tontine.frequency) %></dd></div>
+      <div><dt class="stat-label">Premier cycle</dt><dd class="font-medium"><%= l @tontine.start_date, format: :long %></dd></div>
+      <div><dt class="stat-label">Membres</dt><dd class="font-medium"><%= @tontine.members.count %></dd></div>
+    </dl>
+    <% if @tontine.description.present? %>
+      <p class="mt-4 text-sm text-gray-600"><%= @tontine.description %></p>
+    <% end %>
+
+    <div class="mt-6">
+      <% if @already_member %>
+        <p class="text-sm text-gray-600">Vous êtes déjà membre de cette tontine.</p>
+        <%= link_to "Voir la tontine", @tontine, class: "btn btn-primary mt-3" %>
+      <% elsif @invitation.acceptable? %>
+        <% unless current_user.email.casecmp?(@invitation.email) %>
+          <p class="mb-3 text-xs text-amber-700">Cette invitation a été envoyée à <%= @invitation.email %> ; vous êtes connecté(e) en tant que <%= current_user.email %>.</p>
+        <% end %>
+        <%= button_to "Rejoindre la tontine", accept_invitation_path(@invitation.token), method: :post, class: "btn btn-success" %>
+      <% else %>
+        <p class="text-sm text-red-700"><%= @invitation.rejection_reason %></p>
+        <%= link_to "Retour au tableau de bord", dashboard_path, class: "btn btn-secondary mt-3" %>
+      <% end %>
+    </div>
+  </div></div>
+</div>

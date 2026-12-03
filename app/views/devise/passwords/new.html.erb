@@ -1,24 +1,22 @@
-<div class="w-full min-h-[100vh] pt-24">
-  <div class="max-w-xl w-full mx-auto shadow-lg bg-gray-200 rounded-lg py-8">
-    <h2 class="text-xl mb-4 text-center">Forgot your password?</h2>
+<% page_title "Mot de passe oublié" %>
+<div class="mx-auto max-w-md">
+  <div class="card"><div class="card-body">
+    <h1 class="mb-2 text-center text-2xl font-bold">Mot de passe oublié ?</h1>
+    <p class="mb-6 text-center text-sm text-gray-500">Indiquez votre adresse e-mail : nous vous enverrons un lien de réinitialisation.</p>
 
-    <div class="w-3/4 mx-auto">
-      <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
-        <%= render "devise/shared/error_messages", resource: resource %>
+    <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "space-y-4" }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
 
-        <div class="field mb-4">
-          <%= f.label :email, class: "mb-2 text-lg" %><br />
-          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "w-full rounded-lg bg-gray-50" %>
-        </div>
-
-        <div class="actions w-full">
-          <%= f.submit "Send me reset password instructions", class: "bg-blue-500 w-full p-2 text-blue-100 rounded-lg cursor-pointer hover:bg-blue-700 hover:text-blue-300" %>
-        </div>
-      <% end %>
-
-      <div class="flex flex-col items-center mt-4 gap-4">
-        <%= render "devise/shared/links" %>
+      <div>
+        <%= f.label :email, "Adresse e-mail", class: "label" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "input" %>
       </div>
+
+      <%= f.submit "Envoyer le lien", class: "btn btn-primary w-full" %>
+    <% end %>
+
+    <div class="mt-6">
+      <%= render "devise/shared/links" %>
     </div>
-  </div>
+  </div></div>
 </div>

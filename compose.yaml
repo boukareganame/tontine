@@ -1,0 +1,56 @@
+# Environnement de développement : `docker compose up -d` puis http://localhost:3000
+# Ensuite la pile « tontine » se pilote depuis Docker Desktop (démarrer / arrêter / logs).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    # « ruby bin/rails » plutôt que « bin/rails » : les fichiers sont en CRLF sous Windows.
+    # Attend la base, installe les gems si besoin, prépare et peuple la base, compile Tailwind, lance Puma.
+    command: >
+      bash -c "until pg_isready -h db -U postgres -q; do sleep 1; done &&
+               (bundle check > /dev/null || bundle install) &&
+               ruby bin/rails db:prepare && ruby bin/rails db:seed &&
+               ruby bin/rails tailwindcss:build &&
+               (ruby bin/rails tailwindcss:watch &) &&
+               rm -f tmp/pids/server.pid &&
+               exec ruby bin/rails server -b 0.0.0.0 -p 3000"
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - bundle:/usr/local/bundle
+    environment:
+      RAILS_ENV: development
+      DATABASE_URL: postgres://postgres:postgres@db:5432
+    depends_on:
+      db:
+        condition: service_healthy
+    # Redémarre si le démarrage échoue (base pas encore prête, par exemple) ; reste arrêté après un arrêt manuel.
+    restart: on-failure
+    # Docker Desktop affiche « healthy » quand l'application répond (le premier démarrage prend 1 à 3 minutes).
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -fs http://localhost:3000/up || exit 1" ]
+      interval: 15s
+      timeout: 10s
+      retries: 3
+      start_period: 5m
+    tty: true
+    stdin_open: true
+
+volumes:
+  db-data:
+  bundle:
