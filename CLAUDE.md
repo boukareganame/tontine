@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Stack
 
-- Ruby 3.2.2 (`.ruby-version`), Rails 8.0.2, PostgreSQL.
+- Ruby 3.2.11 (`.ruby-version`), Rails 8.0.2, PostgreSQL.
 - Front : Propshaft + importmap-rails (pas de Node/npm), Hotwire (Turbo + Stimulus), Tailwind CSS v4 via `tailwindcss-rails`. Source Tailwind : `app/assets/tailwind/application.css` (contient aussi les classes composants `.btn`, `.card`, `.input`, `.badge`, `.table`…) ; CSS compilé dans `app/assets/builds/` (ignoré par git).
 - Auth : Devise 4.9 (modèle `User` avec `full_name` et `phone_number`, autorisés via `configure_permitted_parameters` dans `ApplicationController`). Toutes les pages exigent une connexion sauf l'accueil.
 - Locale par défaut `fr` (`config/locales/fr.yml`, `devise.fr.yml`) avec repli sur `en`. Les libellés d'enums sont sous `enums.<modèle>.<attribut>.<valeur>` et servis par les helpers `status_badge`, `frequency_label`, `payment_method_label`.
@@ -40,7 +40,7 @@ La CI (`.github/workflows/ci.yml`) lance brakeman, importmap audit, rubocop, pui
 
 ### Sans Ruby local : Docker
 
-`compose.yaml` + `Dockerfile.dev` définissent la pile de développement (`db` Postgres 16, `web` Ruby 3.2.2 avec le dépôt monté dans `/app` et les gems dans le volume `tontine_bundle`). Le service `web` fait `bundle install` si besoin, `db:prepare`, `db:seed`, compile Tailwind, lance `tailwindcss:watch` puis Puma sur le port 3000. Les fichiers du dépôt sont en CRLF sous Windows : dans un conteneur Linux, appeler `ruby bin/rails …` (et non `bin/rails`) pour contourner le shebang ; `bin/dev` ne fonctionne pas dans le conteneur.
+`compose.yaml` + `Dockerfile.dev` définissent la pile de développement (`db` Postgres 16, `web` Ruby 3.2.11 avec le dépôt monté dans `/app` et les gems dans le volume `tontine_bundle`). Le service `web` fait `bundle install` si besoin, `db:prepare`, `db:seed`, compile Tailwind, lance `tailwindcss:watch` puis Puma sur le port 3000. Les fichiers du dépôt sont en CRLF sous Windows : dans un conteneur Linux, appeler `ruby bin/rails …` (et non `bin/rails`) pour contourner le shebang ; `bin/dev` ne fonctionne pas dans le conteneur.
 
 ```bash
 docker compose up -d            # première fois : build + bundle install (plusieurs minutes), puis http://localhost:3000

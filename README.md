@@ -4,7 +4,7 @@ Application Rails 8 de gestion de tontines (épargne rotative) : un gestionnaire
 
 ## Prérequis
 
-- Ruby 3.2.2 (voir `.ruby-version`)
+- Ruby 3.2.11 (voir `.ruby-version`)
 - PostgreSQL
 - Aucun outil Node : les assets passent par Propshaft, importmap et le binaire Tailwind embarqué dans la gem.
 
